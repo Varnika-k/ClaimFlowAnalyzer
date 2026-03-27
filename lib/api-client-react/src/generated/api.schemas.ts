@@ -72,6 +72,7 @@ export interface Claim {
   aiRecommendation: string;
   aiConfidence: number;
   aiSummary: string;
+  assignedTo: string;
   trackingSteps: TrackingStep[];
 }
 

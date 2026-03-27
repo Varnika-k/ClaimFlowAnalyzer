@@ -48,6 +48,7 @@ export const GetClaimsResponseItem = zod.object({
   aiRecommendation: zod.string(),
   aiConfidence: zod.number(),
   aiSummary: zod.string(),
+  assignedTo: zod.string(),
   trackingSteps: zod.array(
     zod.object({
       step: zod.number(),
@@ -101,6 +102,7 @@ export const GetClaimByIdResponse = zod.object({
   aiRecommendation: zod.string(),
   aiConfidence: zod.number(),
   aiSummary: zod.string(),
+  assignedTo: zod.string(),
   trackingSteps: zod.array(
     zod.object({
       step: zod.number(),

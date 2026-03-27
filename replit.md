@@ -46,12 +46,17 @@ artifacts-monorepo/
 - Role stored in React state (no real auth)
 
 ### Operations Dashboard (`/dashboard`)
-- KPI cards: Total Claims, Pending, Avg Processing Days, AI Accuracy, Delayed Claims
+- KPI cards: Total Claims, Pending, Avg Processing Days, AI Accuracy, Delayed Claims (with tooltips)
+- "What Needs Attention" panel — top 3 urgent/delayed claims sorted by priority + age
+- "Operational Alerts / AI Bottleneck Insights" — delayed claims (>14 days) with bottleneck info + reassign recommendations
+- Team Workload panel — derived `assignedTo` per agent, with load bars and "High load" badges
 - Live Activity feed with timestamped action log
 - Claim volume trend charts (Recharts AreaChart)
-- Full claims table with sticky header, row hover, sortable columns
-- Working filters: Status, Department, Priority with Reset button
-- Click any row → AI Insight Panel slides in from right
+- Full claims table: Claim ID, Claimant, Status, Priority, **Assigned To**, Amount, Age, AI Insight, Action
+  - Sortable columns (Amount, Age)
+  - Working filters: Status, Department, Priority with active chip display + Reset
+  - "Read More" expands AI full analysis inline per row
+  - Click any row → AI Insight Panel slides in from right
 
 ### AI Insight Panel
 - Framer Motion slide-in animation from right
@@ -59,14 +64,16 @@ artifacts-monorepo/
 - Priority visualization, delay warnings for claims > 14 days
 
 ### Claim Tracking (`/tracking`)
+- Pre-fills claim number from store if just submitted
 - Search by claim number
-- Visual progress bar
-- Step-by-step timeline with status indicators
+- Animated progress bar (percentage shown) with smooth motion
+- Step-by-step timeline with status indicators and "Assigned to" display
 
 ### Submit Claim (`/submit`)
 - React Hook Form with Zod validation
 - Posts to API which auto-generates AI recommendation based on department
-- Success toast + form reset
+- **Success card**: shows claim reference number, one-click copy, "Track Your Claim" button
+- Stores submitted claim number in global store for Tracking pre-fill
 
 ### Theme
 - Dark/Light toggle in header (default: follows system preference)

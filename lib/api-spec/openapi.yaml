@@ -166,6 +166,8 @@ components:
           type: number
         aiSummary:
           type: string
+        assignedTo:
+          type: string
         trackingSteps:
           type: array
           items:
@@ -185,6 +187,7 @@ components:
         - aiRecommendation
         - aiConfidence
         - aiSummary
+        - assignedTo
         - trackingSteps
     TrackingStep:
       type: object

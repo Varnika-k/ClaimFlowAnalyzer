@@ -1,0 +1,148 @@
+The project is already built (React + Vite + TypeScript insurance claims dashboard with submission + tracking + AI insights).
+
+Do NOT rebuild anything. Only enhance the existing functionality with the following features:
+
+---
+
+## 🎯 1. CLAIM SUBMISSION CONFIRMATION (IMPORTANT)
+
+After a customer submits a claim:
+
+* Display a clear success section (not just a small message)
+* Show:
+
+  * ✅ "Claim Submitted Successfully"
+  * 📌 Claim Reference Number (claim_ref from API)
+* Add:
+
+  * 📋 "Copy Claim ID" button
+    → copies claim_ref to clipboard
+  * Optional: small helper text:
+    "Use this ID to track your claim"
+
+UI:
+
+* Clean card layout
+* Slight highlight / success styling
+* Centered and noticeable
+
+---
+
+## 👤 2. CUSTOMER TRACKING AWARENESS
+
+Improve clarity for customer:
+
+* After submission:
+
+  * auto-switch or guide user to tracking view
+* Add:
+
+  * "Track Your Claim" button
+* Pre-fill claim ID in tracking input if available
+
+---
+
+## 🧠 3. ADMIN / OPERATIONS INTELLIGENCE (CORE FEATURE)
+
+Enhance dashboard with actionable insights:
+
+### Add a new section:
+
+👉 "Operational Alerts" / "AI Bottleneck Insights"
+
+For each delayed / critical claim:
+
+* Show:
+
+  * ⚠️ Where it is stuck (step_name)
+  * ⏱ Duration delay
+  * 👤 Assigned person
+  * 🏢 Department
+
+Example:
+"Medical Review is delayed for 66 hours under Dr. Priya (Medical Team)"
+
+---
+
+### Add smart suggestions:
+
+* “This step is a bottleneck”
+* “Reassign to another reviewer”
+* “High load on this department”
+
+---
+
+## 📊 4. WORKLOAD VISIBILITY (VERY IMPORTANT)
+
+Add a new mini panel:
+
+👉 "Team Load / Ownership"
+
+* Group claims by assigned_person
+* Show:
+
+  * number of claims per person
+  * highlight overloaded users
+
+Example:
+Dr. Priya → 12 claims (High load ⚠️)
+
+---
+
+## 🚀 5. PRIORITY ACTION PANEL
+
+Add a section:
+
+👉 "What Needs Attention"
+
+* Show:
+
+  * top 3 delayed claims
+  * critical priority claims
+
+Make it visually distinct
+
+---
+
+## 📋 6. TABLE ENHANCEMENT
+
+In Claims Table:
+
+* Add column:
+  👉 "Assigned To"
+
+* Add column:
+  👉 "AI Insight (short)"
+
+* For AI insight:
+
+  * show 1 line preview
+  * "Read More" expands or opens panel
+
+---
+
+## ✨ 7. UX POLISH
+
+* Smooth transition after submission
+* Highlight newly added claim in table
+* Subtle animations (fade / slide)
+
+---
+
+## 🎯 FINAL EXPECTATION
+
+The app should now clearly show:
+
+✔ Customer knows their claim ID
+✔ Customer can track easily
+✔ Admin knows:
+
+* where delays are
+* who is responsible
+* what action to take
+
+This should feel like a real operational decision dashboard, not just a data viewer.
+
+Do NOT remove existing features — only enhance.
+
+---

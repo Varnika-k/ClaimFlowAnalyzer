@@ -8,21 +8,23 @@ interface AppContextType {
   setRole: (role: Role) => void;
   theme: Theme;
   toggleTheme: () => void;
+  lastSubmittedClaimNumber: string | null;
+  setLastSubmittedClaimNumber: (id: string | null) => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [role, setRole] = useState<Role>(null);
-  
-  // Theme initialization
+  const [lastSubmittedClaimNumber, setLastSubmittedClaimNumber] = useState<string | null>(null);
+
   const [theme, setTheme] = useState<Theme>(() => {
     if (typeof window !== 'undefined') {
       const stored = localStorage.getItem('theme') as Theme;
       if (stored) return stored;
       return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
-    return 'dark'; // Default to dark for that premium SaaS feel
+    return 'dark';
   });
 
   useEffect(() => {
@@ -37,7 +39,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <AppContext.Provider value={{ role, setRole, theme, toggleTheme }}>
+    <AppContext.Provider value={{ role, setRole, theme, toggleTheme, lastSubmittedClaimNumber, setLastSubmittedClaimNumber }}>
       {children}
     </AppContext.Provider>
   );

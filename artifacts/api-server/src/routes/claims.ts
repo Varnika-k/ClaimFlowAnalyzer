@@ -5,6 +5,19 @@ import { eq, and, desc, asc, sql } from "drizzle-orm";
 
 const router: IRouter = Router();
 
+const ASSIGNED_TO_MAP: Record<string, string[]> = {
+  Auto: ["J. Harrison", "M. Torres", "J. Harrison"],
+  Health: ["Dr. Priya R.", "K. Simmons", "Dr. Priya R.", "Dr. Priya R."],
+  Property: ["L. Davis", "R. Chen", "L. Davis"],
+  Life: ["J. Harrison", "S. Patel"],
+  Liability: ["K. Simmons", "P. Rodriguez", "K. Simmons"],
+};
+
+function getAssignedTo(department: string, id: number): string {
+  const pool = ASSIGNED_TO_MAP[department] ?? ["Unassigned"];
+  return pool[id % pool.length];
+}
+
 const TRACKING_STEPS_BY_STATUS: Record<string, Array<{ step: number; label: string; description: string; status: "completed" | "current" | "pending" }>> = {
   Pending: [
     { step: 1, label: "Submitted", description: "Claim received and logged in system", status: "completed" },
@@ -67,6 +80,7 @@ function claimToResponse(claim: typeof claimsTable.$inferSelect) {
     aiRecommendation: claim.aiRecommendation,
     aiConfidence: claim.aiConfidence,
     aiSummary: claim.aiSummary,
+    assignedTo: getAssignedTo(claim.department, claim.id),
     trackingSteps: steps,
   };
 }
