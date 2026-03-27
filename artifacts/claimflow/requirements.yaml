@@ -1,0 +1,19 @@
+packages:
+  "framer-motion": "For fluid page transitions, panel slides, and micro-interactions"
+  "recharts": "For premium dashboard data visualization (charts)"
+  "date-fns": "For elegant date and time formatting"
+  "react-hook-form": "For robust form state management"
+  "@hookform/resolvers": "For Zod schema validation in forms"
+  "zod": "For strictly typed form validation"
+  "clsx": "For conditional class merging"
+  "tailwind-merge": "For safe Tailwind class deduplication"
+  "lucide-react": "For beautiful, consistent iconography"
+
+images:
+  - path: "artifacts/claimflow/public/images/auth-bg.png"
+    description: "Subtle, dark charcoal and graphite abstract background with very soft, minimal glassmorphism light leaks. Highly professional, clean, premium SaaS aesthetic. Dark mode."
+    aspect_ratio: "16:9"
+
+notes:
+  - Using generated React Query hooks from @workspace/api-client-react
+  - Theme state and Role state are managed via React Context

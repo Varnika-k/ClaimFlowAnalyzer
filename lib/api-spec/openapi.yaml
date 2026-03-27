@@ -1,15 +1,16 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: ClaimFlow AI Insurance Dashboard API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: claims
+    description: Claims management
 paths:
   /healthz:
     get:
@@ -24,6 +25,104 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /claims:
+    get:
+      operationId: getClaims
+      tags: [claims]
+      summary: Get all claims
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: department
+          in: query
+          schema:
+            type: string
+        - name: priority
+          in: query
+          schema:
+            type: string
+        - name: sortBy
+          in: query
+          schema:
+            type: string
+        - name: sortOrder
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of claims
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Claim"
+    post:
+      operationId: createClaim
+      tags: [claims]
+      summary: Create a new claim
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateClaimRequest"
+      responses:
+        "201":
+          description: Claim created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Claim"
+  /claims/{id}:
+    get:
+      operationId: getClaimById
+      tags: [claims]
+      summary: Get a claim by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Claim found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Claim"
+        "404":
+          description: Claim not found
+  /claims/stats:
+    get:
+      operationId: getClaimStats
+      tags: [claims]
+      summary: Get claim statistics
+      responses:
+        "200":
+          description: Claim statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClaimStats"
+  /claims/activity:
+    get:
+      operationId: getRecentActivity
+      tags: [claims]
+      summary: Get recent activity feed
+      responses:
+        "200":
+          description: Recent activity
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ActivityItem"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +132,154 @@ components:
           type: string
       required:
         - status
-
+    Claim:
+      type: object
+      properties:
+        id:
+          type: string
+        claimNumber:
+          type: string
+        claimantName:
+          type: string
+        type:
+          type: string
+        status:
+          type: string
+          enum: [Pending, Under Review, Approved, Denied, Escalated, Closed]
+        priority:
+          type: string
+          enum: [Low, Medium, High, Critical]
+        department:
+          type: string
+          enum: [Auto, Health, Property, Life, Liability]
+        amount:
+          type: number
+        submittedAt:
+          type: string
+        updatedAt:
+          type: string
+        daysOpen:
+          type: integer
+        aiRecommendation:
+          type: string
+        aiConfidence:
+          type: number
+        aiSummary:
+          type: string
+        trackingSteps:
+          type: array
+          items:
+            $ref: "#/components/schemas/TrackingStep"
+      required:
+        - id
+        - claimNumber
+        - claimantName
+        - type
+        - status
+        - priority
+        - department
+        - amount
+        - submittedAt
+        - updatedAt
+        - daysOpen
+        - aiRecommendation
+        - aiConfidence
+        - aiSummary
+        - trackingSteps
+    TrackingStep:
+      type: object
+      properties:
+        step:
+          type: integer
+        label:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+          enum: [completed, current, pending]
+        date:
+          type: string
+      required:
+        - step
+        - label
+        - description
+        - status
+    CreateClaimRequest:
+      type: object
+      properties:
+        claimantName:
+          type: string
+        type:
+          type: string
+        department:
+          type: string
+          enum: [Auto, Health, Property, Life, Liability]
+        amount:
+          type: number
+        description:
+          type: string
+        priority:
+          type: string
+          enum: [Low, Medium, High, Critical]
+      required:
+        - claimantName
+        - type
+        - department
+        - amount
+        - description
+        - priority
+    ClaimStats:
+      type: object
+      properties:
+        totalClaims:
+          type: integer
+        pendingClaims:
+          type: integer
+        approvedClaims:
+          type: integer
+        deniedClaims:
+          type: integer
+        escalatedClaims:
+          type: integer
+        avgProcessingDays:
+          type: number
+        totalAmount:
+          type: number
+        aiAccuracy:
+          type: number
+        delayedClaims:
+          type: integer
+      required:
+        - totalClaims
+        - pendingClaims
+        - approvedClaims
+        - deniedClaims
+        - escalatedClaims
+        - avgProcessingDays
+        - totalAmount
+        - aiAccuracy
+        - delayedClaims
+    ActivityItem:
+      type: object
+      properties:
+        id:
+          type: string
+        claimNumber:
+          type: string
+        action:
+          type: string
+        actor:
+          type: string
+        timestamp:
+          type: string
+        type:
+          type: string
+          enum: [status_change, new_claim, ai_update, escalation, approval, denial]
+      required:
+        - id
+        - claimNumber
+        - action
+        - actor
+        - timestamp
+        - type
