@@ -5,8 +5,10 @@
  * ClaimFlow AI Insurance Dashboard API
  * OpenAPI spec version: 0.1.0
  */
+import type { ClaimDelayInsight } from "./claimDelayInsight";
 import type { ClaimDepartment } from "./claimDepartment";
 import type { ClaimPriority } from "./claimPriority";
+import type { ClaimSlaStatus } from "./claimSlaStatus";
 import type { ClaimStatus } from "./claimStatus";
 import type { TrackingStep } from "./trackingStep";
 
@@ -26,5 +28,11 @@ export interface Claim {
   aiConfidence: number;
   aiSummary: string;
   assignedTo: string;
+  slaTargetDays: number;
+  slaStatus: ClaimSlaStatus;
+  predictedEtaDays: number;
+  delayInsight: ClaimDelayInsight;
+  escalationSuggested: boolean;
+  escalationReason: string;
   trackingSteps: TrackingStep[];
 }

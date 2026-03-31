@@ -168,6 +168,27 @@ components:
           type: string
         assignedTo:
           type: string
+        slaTargetDays:
+          type: integer
+        slaStatus:
+          type: string
+          enum: [on-track, at-risk, breached]
+        predictedEtaDays:
+          type: integer
+        delayInsight:
+          type: object
+          properties:
+            rootCause:
+              type: string
+            impact:
+              type: string
+            suggestedFix:
+              type: string
+          required: [rootCause, impact, suggestedFix]
+        escalationSuggested:
+          type: boolean
+        escalationReason:
+          type: string
         trackingSteps:
           type: array
           items:
@@ -188,6 +209,12 @@ components:
         - aiConfidence
         - aiSummary
         - assignedTo
+        - slaTargetDays
+        - slaStatus
+        - predictedEtaDays
+        - delayInsight
+        - escalationSuggested
+        - escalationReason
         - trackingSteps
     TrackingStep:
       type: object

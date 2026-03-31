@@ -40,6 +40,21 @@ export const ClaimDepartment = {
   Liability: "Liability",
 } as const;
 
+export type ClaimSlaStatus =
+  (typeof ClaimSlaStatus)[keyof typeof ClaimSlaStatus];
+
+export const ClaimSlaStatus = {
+  "on-track": "on-track",
+  "at-risk": "at-risk",
+  breached: "breached",
+} as const;
+
+export type ClaimDelayInsight = {
+  rootCause: string;
+  impact: string;
+  suggestedFix: string;
+};
+
 export type TrackingStepStatus =
   (typeof TrackingStepStatus)[keyof typeof TrackingStepStatus];
 
@@ -73,6 +88,12 @@ export interface Claim {
   aiConfidence: number;
   aiSummary: string;
   assignedTo: string;
+  slaTargetDays: number;
+  slaStatus: ClaimSlaStatus;
+  predictedEtaDays: number;
+  delayInsight: ClaimDelayInsight;
+  escalationSuggested: boolean;
+  escalationReason: string;
   trackingSteps: TrackingStep[];
 }
 

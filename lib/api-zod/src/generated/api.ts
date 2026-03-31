@@ -49,6 +49,16 @@ export const GetClaimsResponseItem = zod.object({
   aiConfidence: zod.number(),
   aiSummary: zod.string(),
   assignedTo: zod.string(),
+  slaTargetDays: zod.number(),
+  slaStatus: zod.enum(["on-track", "at-risk", "breached"]),
+  predictedEtaDays: zod.number(),
+  delayInsight: zod.object({
+    rootCause: zod.string(),
+    impact: zod.string(),
+    suggestedFix: zod.string(),
+  }),
+  escalationSuggested: zod.boolean(),
+  escalationReason: zod.string(),
   trackingSteps: zod.array(
     zod.object({
       step: zod.number(),
@@ -103,6 +113,16 @@ export const GetClaimByIdResponse = zod.object({
   aiConfidence: zod.number(),
   aiSummary: zod.string(),
   assignedTo: zod.string(),
+  slaTargetDays: zod.number(),
+  slaStatus: zod.enum(["on-track", "at-risk", "breached"]),
+  predictedEtaDays: zod.number(),
+  delayInsight: zod.object({
+    rootCause: zod.string(),
+    impact: zod.string(),
+    suggestedFix: zod.string(),
+  }),
+  escalationSuggested: zod.boolean(),
+  escalationReason: zod.string(),
   trackingSteps: zod.array(
     zod.object({
       step: zod.number(),

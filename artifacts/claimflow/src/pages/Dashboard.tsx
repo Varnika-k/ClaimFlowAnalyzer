@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { useQuery } from "@tanstack/react-query";
 import {
   useGetClaims,
   useGetClaimStats,
@@ -428,6 +429,9 @@ export default function Dashboard() {
           </motion.div>
         )}
 
+        {/* ── Bottleneck Visualization ── */}
+        <BottleneckPanel />
+
         {/* ── Claims Table ── */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
@@ -634,6 +638,110 @@ export default function Dashboard() {
 
       <InsightPanel claimId={selectedClaimId} onClose={() => setSelectedClaimId(null)} />
     </div>
+  );
+}
+
+type BottleneckRow = {
+  department: string;
+  total: number;
+  avgDays: number;
+  maxDays: number;
+  pending: number;
+  escalated: number;
+  slaTarget: number;
+  slaUsedPct: number;
+  status: string;
+};
+
+function BottleneckPanel() {
+  const { data, isLoading } = useQuery<BottleneckRow[]>({
+    queryKey: ['/api/claims/bottleneck'],
+  });
+
+  const DEPT_COLORS: Record<string, string> = {
+    Auto: "bg-blue-500",
+    Health: "bg-emerald-500",
+    Property: "bg-amber-500",
+    Life: "bg-violet-500",
+    Liability: "bg-rose-500",
+  };
+
+  const DEPT_SLA_COLORS: Record<string, string> = {
+    on_track: "bg-emerald-500",
+    "on-track": "bg-emerald-500",
+    "at-risk": "bg-orange-500",
+    breached: "bg-destructive",
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.27 }}
+      className="glass-card rounded-2xl overflow-hidden"
+    >
+      <div className="flex items-center gap-3 px-6 py-4 border-b border-border/50 bg-muted/20">
+        <TrendingUp size={16} className="text-muted-foreground" />
+        <h2 className="font-display font-semibold text-foreground">Department SLA & Bottleneck Analysis</h2>
+        <span className="ml-auto text-xs text-muted-foreground">Avg days vs. SLA target</span>
+      </div>
+      <div className="p-6">
+        {isLoading ? (
+          <div className="space-y-4">
+            {[1, 2, 3, 4, 5].map(i => <Skeleton key={i} className="h-14 w-full rounded-xl" />)}
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {data?.map((row) => {
+              const barColor = DEPT_SLA_COLORS[row.status] ?? "bg-emerald-500";
+              const pct = row.slaUsedPct;
+              return (
+                <div key={row.department} className="grid grid-cols-[120px_1fr_auto] gap-4 items-center">
+                  <div className="flex items-center gap-2">
+                    <div className={`w-2.5 h-2.5 rounded-full shrink-0 ${DEPT_COLORS[row.department] ?? "bg-muted"}`} />
+                    <span className="text-sm font-medium text-foreground">{row.department}</span>
+                  </div>
+                  <div className="space-y-1.5">
+                    <div className="relative h-6 bg-muted rounded-lg overflow-hidden">
+                      <motion.div
+                        className={`h-full rounded-lg ${barColor} opacity-80`}
+                        initial={{ width: 0 }}
+                        animate={{ width: `${pct}%` }}
+                        transition={{ duration: 0.9, ease: "easeOut", delay: 0.1 }}
+                      />
+                      {/* SLA target marker */}
+                      <div className="absolute top-0 right-0 h-full w-px bg-border/80" />
+                      <div className="absolute inset-0 flex items-center px-2">
+                        <span className="text-xs font-mono font-semibold text-white drop-shadow-sm">
+                          {row.avgDays}d avg
+                        </span>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between text-xs text-muted-foreground">
+                      <span>0d</span>
+                      <span>SLA target: {row.slaTarget}d</span>
+                    </div>
+                  </div>
+                  <div className="flex flex-col items-end gap-1 min-w-[80px]">
+                    <Badge
+                      variant="outline"
+                      className={`text-xs ${
+                        row.status === "breached" ? "border-destructive/40 text-destructive bg-destructive/10" :
+                        row.status === "at-risk"  ? "border-orange-400/40 text-orange-500 bg-orange-500/10" :
+                        "border-emerald-500/30 text-emerald-600 dark:text-emerald-400 bg-emerald-500/10"
+                      }`}
+                    >
+                      {row.status === "on-track" ? "On track" : row.status === "at-risk" ? "At risk" : "Breached"}
+                    </Badge>
+                    <span className="text-xs text-muted-foreground whitespace-nowrap">{row.total} claims · {row.pending} pending</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </motion.div>
   );
 }
 

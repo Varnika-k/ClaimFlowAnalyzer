@@ -49,6 +49,7 @@ artifacts-monorepo/
 - KPI cards: Total Claims, Pending, Avg Processing Days, AI Accuracy, Delayed Claims (with tooltips)
 - "What Needs Attention" panel — top 3 urgent/delayed claims sorted by priority + age
 - "Operational Alerts / AI Bottleneck Insights" — delayed claims (>14 days) with bottleneck info + reassign recommendations
+- **Department SLA & Bottleneck Analysis panel** — animated horizontal bar chart per dept, avg days vs. SLA target, color-coded by on-track/at-risk/breached status
 - Team Workload panel — derived `assignedTo` per agent, with load bars and "High load" badges
 - Live Activity feed with timestamped action log
 - Claim volume trend charts (Recharts AreaChart)
@@ -58,16 +59,25 @@ artifacts-monorepo/
   - "Read More" expands AI full analysis inline per row
   - Click any row → AI Insight Panel slides in from right
 
-### AI Insight Panel
-- Framer Motion slide-in animation from right
-- Claim overview, AI recommendation with confidence score
-- Priority visualization, delay warnings for claims > 14 days
+### AI Insight Panel (Claim Transparency & Intelligence System)
+Full slide-in panel with all 10 intelligence features:
+1. **Claim Identity** — number, claimant, department, status + priority badges
+2. **Processing Confidence Score** — animated SVG ring with %, green/amber/red by confidence level
+3. **AI Recommendation** — full recommendation + summary from AI model
+4. **SLA Tracking** — animated bar: elapsed vs. target days, on-track/at-risk/breached badge, elapsed/target/remaining grid
+5. **Predictive ETA** — days to close + estimated date, color-coded urgency
+6. **Escalation Suggestion** — orange alert card if SLA is >80% consumed, with escalation CTA button
+7. **Delay Analysis** — root cause / impact / suggested fix (shown when claim is delayed)
+8. **Responsibility Tracking** — assigned adjuster with avatar, workload bar, active claim count + capacity label
+9. **Claim Journey Timeline** — step-by-step with completed/current/pending states, handles-by info
+10. **Claim Details** — department, amount, submitted date, last updated
 
-### Claim Tracking (`/tracking`)
+### Claim Tracking (`/tracking`) — Enhanced Customer View
 - Pre-fills claim number from store if just submitted
 - Search by claim number
-- Animated progress bar (percentage shown) with smooth motion
-- Step-by-step timeline with status indicators and "Assigned to" display
+- Animated progress bar + SLA status indicator
+- **4 intelligence cards** below progress: Your Adjuster (avatar + name), Estimated ETA, AI Confidence (% + label), Delay Reason (or processing status)
+- Full step-by-step journey timeline with "Handled by" on active step
 
 ### Submit Claim (`/submit`)
 - React Hook Form with Zod validation
@@ -89,6 +99,16 @@ All prefixed with `/api`:
 - `GET /claims/:id` — get claim by ID or claim number
 - `GET /claims/stats` — aggregate statistics
 - `GET /claims/activity` — recent activity feed
+- `GET /claims/bottleneck` — department-level SLA analysis (avgDays, slaTarget, slaUsedPct, status per dept)
+
+### Claim Response Fields (derived, not in DB)
+- `assignedTo` — deterministic agent name by department + claim ID
+- `slaTargetDays` — SLA target: Auto=10d, Health=14d, Property=21d, Life=7d, Liability=30d
+- `slaStatus` — `on-track` | `at-risk` | `breached` (based on daysOpen/slaTarget ratio)
+- `predictedEtaDays` — AI-derived days to close (adjusted by status + SLA remaining)
+- `delayInsight` — `{ rootCause, impact, suggestedFix }` (dept + status specific text)
+- `escalationSuggested` — true if daysOpen > 80% of slaTarget and not terminal
+- `escalationReason` — descriptive escalation rationale string
 
 ## Database Schema
 
